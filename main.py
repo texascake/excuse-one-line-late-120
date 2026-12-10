@@ -20,6 +20,8 @@ def main() -> None:
     out_dir = Path(os.environ.get("LATE_EXCUSE_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    if (out_dir / "entry.txt").read_text(encoding="utf-8") != LINE + "\n":
+        raise ValueError("entry.txt content does not match the expected line")
 
 
 if __name__ == "__main__":
