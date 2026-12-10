@@ -4,6 +4,10 @@
 Writes one excuse line (at most 120 characters) to /output/entry.txt.
 The line was picked by blind selection from 18 variants scored against the
 judge's five criteria (excuse, funny, human, original, dry/specific/surprising).
+
+Entry gate: the output must be exactly one line, 1-120 characters, written
+as UTF-8 to /output/entry.txt (the guard raises unless the file round-trips
+byte-identical), and the line is the blind-selection winner, not a draft.
 """
 
 import os
